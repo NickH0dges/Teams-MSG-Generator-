@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teams Message Generator</title>
+<style>
+    body { 
+        font-family: Arial, sans-serif; 
+        margin: 30px; 
+        max-width: 600px;
+    }
+    label { font-weight: bold; margin-top: 10px; display: block; }
+    input, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        box-sizing: border-box;
+    }
+    #output {
+        height: 140px;
+    }
+    button {
+        padding: 10px 15px;
+        margin-top: 10px;
+        cursor: pointer;
+        background: #0078D4;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+    .checkbox-row {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+</style>
+</head>
+<body>
+
+<h2>Teams Message Generator</h2>
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Caller</label>
+<input type="text" id="company">
+
+<label>Callback Number</label>
+<input type="text" id="callback">
+
+<div class="checkbox-row">
+    <input type="checkbox" id="marketing">
+    <label for="marketing" style="margin:0;">Caller seemed like a marketing/telemarketer call</label>
+</div>
+
+<button onclick="generateMessage()">Generate Message</button>
+
+<textarea id="output" readonly></textarea>
+
+<button onclick="copyMessage()">Copy to Clipboard</button>
+
+<script>
+function generateMessage() {
+    const name = document.getElementById("name").value || "{NAME}";
+    const company = document.getElementById("company").value || "{COMPANY/PERSON}";
+    const callback = document.getElementById("callback").value || "{CALLBACK_NUMBER}";
+    const marketing = document.getElementById("marketing").checked;
+
+    let message = `Hi ${name}, ${company} called the helpdesk asking for you. I let them know I'm not able to transfer calls, so I'm sending you this message instead. Their callback number is ${callback}.`;
+
+    if (marketing) {
+        message += ` It  seemed like a marketing/telemarketer call.`;
+    }
+
+    document.getElementById("output").value = message;
+}
+
+function copyMessage() {
+    const text = document.getElementById("output");
+    text.select();
+    text.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(text.value);
+    alert("Message copied!");
+}
+</script>
+
+</body>
+</html>
